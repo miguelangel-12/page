@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sistema Parqueadero</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <header>
+    <h1>Sistema de Parqueadero Digital</h1>
+  </header>
+
+  <section class="carousel">
+        <img src="{{ url_for('static', filename='parking1.jpg') }}" alt="Parking 1" />
+        <img src="{{ url_for('static', filename='parking2.jpg') }}" alt="Parking 2" />
+        <img src="{{ url_for('static', filename='parking3.jpg') }}" alt="Parking 3" />
+    </section>
+  <main>
+    <form action="/register" method="POST" id="parkingForm">
+      <h2>Registro de Vehículo</h2>
+      <label>Nombre completo:
+        <input type="text" name="nombre" required />
+      </label>
+      <label>Número de identidad:
+        <input type="text" name="identidad" required />
+      </label>
+      <label>Número de contacto:
+        <input type="tel" name="contacto" required />
+      </label>
+      <label>Placa del vehículo:
+        <input type="text" name="placa" required />
+      </label>
+      <label>Tipo de vehículo:
+        <select name="tipo" required>
+          <option value="">Seleccione...</option>
+          <option value="Carro">Carro</option>
+          <option value="Moto">Moto</option>
+          <option value="Bicicleta">Bicicleta</option>
+        </select>
+      </label>
+      <label>Hora de entrada:
+        <input type="datetime-local" name="hora_entrada" required />
+      </label>
+      <button type="submit">Generar Factura PDF</button>
+    </form>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
